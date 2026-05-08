@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panificadora e Confeitaria Gênesis</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fff8ee;
+      color: #2b1b10;
+    }
+
+    .top-bar {
+      width: 100%;
+      padding: 14px 8%;
+      background: #3a2114;
+      color: #fff4df;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .hero {
+      min-height: 92vh;
+      padding: 80px 8%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      background: radial-gradient(circle at top left, #ffe4b6, #fff8ee 45%, #f7d59a);
+    }
+
+    .hero-content span {
+      display: inline-block;
+      background: #f3b75d;
+      color: #3a2114;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.05;
+      color: #3a2114;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      max-width: 600px;
+      color: #65432d;
+      margin-bottom: 32px;
+    }
+
+    .btn-whatsapp {
+      display: inline-block;
+      background: #25d366;
+      color: white;
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: 16px;
+      font-weight: 800;
+      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.3);
+      transition: 0.3s;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-4px);
+      background: #1ebe5d;
+    }
+
+    .hero-card {
+      background: white;
+      padding: 18px;
+      border-radius: 30px;
+      box-shadow: 0 25px 60px rgba(58, 33, 20, 0.18);
+      transform: rotate(2deg);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+    }
+
+    section {
+      padding: 90px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #7a3f12;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #73513b;
+      font-size: 1.05rem;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 16px 35px rgba(58, 33, 20, 0.1);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      padding: 24px;
+    }
+
+    .product-info h3 {
+      font-size: 1.45rem;
+      color: #7a3f12;
+      margin-bottom: 10px;
+    }
+
+    .product-info p {
+      color: #60422f;
+      line-height: 1.6;
+    }
+
+    .about {
+      background: #3a2114;
+      color: #fff6e8;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .about h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 18px;
+      color: #ffd38a;
+    }
+
+    .about p {
+      color: #ffe9c7;
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      background: #fff0d8;
+    }
+
+    .cta h2 {
+      color: #7a3f12;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: #60422f;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: #1f120c;
+      color: #fff4df;
+      text-align: center;
+      padding: 28px 8%;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        transform: none;
+      }
+
+      .hero-card img {
+        height: 360px;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">Panificadora e Confeitaria Gênesis</div>
+    <div>WhatsApp: (92) 99192-8794</div>
+  </div>
+
+  <main class="hero">
+    <div class="hero-content">
+      <span>Fresquinho todo dia</span>
+      <h1>Sabor de família em cada pedaço</h1>
+      <p>
+        Pães quentinhos, bolos especiais e salgados deliciosos feitos com carinho,
+        tradição e aquele cheirinho de padaria que dá vontade de voltar sempre.
+      </p>
+      <a class="btn-whatsapp" href="https://wa.me/5592991928794?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Panificadora%20G%C3%AAnesis%20e%20quero%20fazer%20um%20pedido!" target="_blank">
+        Fazer pedido no WhatsApp
+      </a>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200&auto=format&fit=crop" alt="Pães frescos de padaria" />
+    </div>
+  </main>
+
+  <section id="produtos">
+    <div class="section-title">
+      <h2>Nossos queridinhos</h2>
+      <p>Escolha seu favorito e chame a gente no WhatsApp.</p>
+    </div>
+
+    <div class="products">
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?q=80&w=1200&auto=format&fit=crop" alt="Pães artesanais" />
+        <div class="product-info">
+          <h3>Pães</h3>
+          <p>Pães fresquinhos, macios e preparados diariamente para deixar sua manhã mais gostosa.</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1200&auto=format&fit=crop" alt="Bolo de chocolate" />
+        <div class="product-info">
+          <h3>Bolos</h3>
+          <p>Bolos deliciosos para café da tarde, aniversários, encontros em família e datas especiais.</p>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop" alt="Salgados assados" />
+        <div class="product-info">
+          <h3>Salgados</h3>
+          <p>Salgados saborosos, bem recheados e perfeitos para matar a fome a qualquer hora do dia.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="about">
+    <div>
+      <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?q=80&w=1200&auto=format&fit=crop" alt="Interior de uma padaria" />
+    </div>
+
+    <div>
+      <h2>Tradição, carinho e qualidade</h2>
+      <p>
+        A Panificadora e Confeitaria Gênesis nasceu para levar à mesa dos clientes produtos feitos com dedicação e cuidado.
+      </p>
+      <p>
+        Aqui, cada pão, bolo e salgado é preparado pensando em sabor, qualidade e no conforto de quem ama uma boa padaria.
+      </p>
+      <a class="btn-whatsapp" href="https://wa.me/5592991928794?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20os%20produtos%20da%20Panificadora%20G%C3%AAnesis!" target="_blank">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Bateu a fome?</h2>
+    <p>Chama no WhatsApp e veja o que temos fresquinho hoje.</p>
+    <a class="btn-whatsapp" href="https://wa.me/5592991928794?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20na%20Panificadora%20G%C3%AAnesis!" target="_blank">
+      Pedir agora
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2026 Panificadora e Confeitaria Gênesis • Feito com carinho</p>
+  </footer>
+
+</body>
+</html>
